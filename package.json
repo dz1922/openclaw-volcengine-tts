@@ -1,0 +1,38 @@
+{
+  "name": "openclaw-volcengine-tts",
+  "version": "0.1.0",
+  "description": "Volcengine (Doubao) TTS speech provider plugin for OpenClaw — high-quality Chinese voice synthesis",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist", "openclaw.plugin.json", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --clean",
+    "dev": "tsup src/index.ts --format esm --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "openclaw": {
+    "extensions": ["./dist/index.js"]
+  },
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "tts",
+    "speech",
+    "volcengine",
+    "doubao",
+    "chinese",
+    "voice"
+  ],
+  "author": "dz1922",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dz1922/openclaw-volcengine-tts.git"
+  },
+  "devDependencies": {
+    "openclaw": "*",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0"
+  }
+}

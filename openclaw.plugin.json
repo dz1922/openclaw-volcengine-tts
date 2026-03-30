@@ -1,0 +1,55 @@
+{
+  "id": "volcengine-tts",
+  "name": "Volcengine TTS",
+  "description": "Volcengine (Doubao) speech provider for OpenClaw — high-quality Chinese TTS",
+  "providerAuthEnvVars": {
+    "volcengine-tts": ["VOLCENGINE_TTS_APP_ID", "VOLCENGINE_TTS_ACCESS_TOKEN"]
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "appId": {
+        "type": "string",
+        "description": "Volcengine TTS App ID"
+      },
+      "accessToken": {
+        "type": "string",
+        "description": "Volcengine TTS Access Token"
+      },
+      "voiceType": {
+        "type": "string",
+        "description": "Default voice type (e.g. zh_female_yingtaowanzi_mars_bigtts)"
+      },
+      "cluster": {
+        "type": "string",
+        "description": "TTS cluster (default: volcano_tts)"
+      },
+      "encoding": {
+        "type": "string",
+        "enum": ["mp3", "pcm", "ogg_opus", "wav"],
+        "description": "Audio output encoding (default: mp3)"
+      },
+      "speedRatio": {
+        "type": "number",
+        "description": "Speech speed ratio (default: 1.0)"
+      },
+      "volumeRatio": {
+        "type": "number",
+        "description": "Volume ratio (default: 1.0)"
+      },
+      "pitchRatio": {
+        "type": "number",
+        "description": "Pitch ratio (default: 1.0)"
+      },
+      "emotion": {
+        "type": "string",
+        "description": "Emotion control (e.g. happy, sad, angry)"
+      },
+      "language": {
+        "type": "string",
+        "description": "Explicit language hint (e.g. zh, en, ja)"
+      }
+    }
+  }
+}
