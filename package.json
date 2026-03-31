@@ -1,6 +1,6 @@
 {
   "name": "openclaw-volcengine-tts",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Volcengine (Doubao) TTS speech provider plugin for OpenClaw — high-quality Chinese voice synthesis",
   "type": "module",
   "main": "dist/index.js",

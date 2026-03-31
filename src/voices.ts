@@ -26,7 +26,7 @@ export const VOLCENGINE_VOICES: VoiceEntry[] = [
   {
     id: "zh_female_wanqudashu_moon_bigtts",
     name: "湾区大叔",
-    gender: "female",
+    gender: "male",
     locale: "zh-CN",
     category: "通用",
   },
@@ -70,14 +70,14 @@ export const VOLCENGINE_VOICES: VoiceEntry[] = [
     description: "清新自然",
   },
 
-  // Male voices
+  // Male voices (may require separate authorization in Volcengine console)
   {
     id: "zh_male_chunhou_moon_bigtts",
     name: "醇厚",
     gender: "male",
     locale: "zh-CN",
     category: "通用",
-    description: "成熟稳重",
+    description: "成熟稳重（需单独授权）",
   },
   {
     id: "zh_male_yangguang_moon_bigtts",
@@ -85,7 +85,7 @@ export const VOLCENGINE_VOICES: VoiceEntry[] = [
     gender: "male",
     locale: "zh-CN",
     category: "通用",
-    description: "阳光积极",
+    description: "阳光积极（需单独授权）",
   },
   {
     id: "zh_male_yuanqinansheng_moon_bigtts",

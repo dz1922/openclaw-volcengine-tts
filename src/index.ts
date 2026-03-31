@@ -59,8 +59,9 @@ function resolveConfig(ctx: { cfg?: Record<string, unknown> }): ResolvedConfig |
     | Record<string, unknown>
     | undefined;
   const entries = pluginConfig?.entries as Record<string, unknown> | undefined;
-  const myConfig = (entries?.["volcengine-tts"] as Record<string, unknown>)
-    ?.config as Record<string, unknown> | undefined;
+  const myConfig = ((entries?.["openclaw-volcengine-tts"] as Record<string, unknown>)
+    ?.config ?? (entries?.["volcengine-tts"] as Record<string, unknown>)
+    ?.config) as Record<string, unknown> | undefined;
 
   const appId =
     (myConfig?.appId as string) || process.env.VOLCENGINE_TTS_APP_ID || "";
@@ -103,9 +104,13 @@ function buildVolcengineSpeechProvider(): SpeechProviderPlugin {
       const appId =
         process.env.VOLCENGINE_TTS_APP_ID ||
         ((ctx as unknown as { cfg: Record<string, unknown> }).cfg as any)
+          ?.plugins?.entries?.["openclaw-volcengine-tts"]?.config?.appId ||
+        ((ctx as unknown as { cfg: Record<string, unknown> }).cfg as any)
           ?.plugins?.entries?.["volcengine-tts"]?.config?.appId;
       const token =
         process.env.VOLCENGINE_TTS_ACCESS_TOKEN ||
+        ((ctx as unknown as { cfg: Record<string, unknown> }).cfg as any)
+          ?.plugins?.entries?.["openclaw-volcengine-tts"]?.config?.accessToken ||
         ((ctx as unknown as { cfg: Record<string, unknown> }).cfg as any)
           ?.plugins?.entries?.["volcengine-tts"]?.config?.accessToken;
       return Boolean(appId && token);
@@ -175,7 +180,7 @@ function buildVolcengineSpeechProvider(): SpeechProviderPlugin {
 // ---------------------------------------------------------------------------
 
 export default definePluginEntry({
-  id: "volcengine-tts",
+  id: "openclaw-volcengine-tts",
   name: "Volcengine TTS",
   description:
     "Volcengine (Doubao) speech provider — high-quality Chinese TTS for OpenClaw",

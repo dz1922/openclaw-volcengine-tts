@@ -1,9 +1,9 @@
 {
-  "id": "volcengine-tts",
+  "id": "openclaw-volcengine-tts",
   "name": "Volcengine TTS",
   "description": "Volcengine (Doubao) speech provider for OpenClaw — high-quality Chinese TTS",
   "providerAuthEnvVars": {
-    "volcengine-tts": ["VOLCENGINE_TTS_APP_ID", "VOLCENGINE_TTS_ACCESS_TOKEN"]
+    "openclaw-volcengine-tts": ["VOLCENGINE_TTS_APP_ID", "VOLCENGINE_TTS_ACCESS_TOKEN"]
   },
   "configSchema": {
     "type": "object",
